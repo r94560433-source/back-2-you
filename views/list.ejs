@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="brand">
+      <div class="logo"></div>
+      <h1>Back 2 You</h1>
+    </div>
+
+    <form class="searchbar" action="/search" method="GET">
+      <input name="q" placeholder="Search items (wallet, phone, library...)">
+      <button class="btn" type="submit">Search</button>
+    </form>
+  </div>
+
+
+  <div class="card">
+
+    <!-- NAV -->
+    <div class="nav">
+      <a href="/">Home</a>
+      <a href="/post">Post an Item</a>
+      <a href="/lost">Lost</a>
+      <a href="/found">Found</a>
+    </div>
+
+    <h2 class="pageTitle"><%= title %></h2>
+
+    <!-- ✅ SUCCESS MESSAGE (FIXED POSITION) -->
+    <% if (typeof query !== 'undefined' && query.success) { %>
+      <div class="success">
+        ✅ Item posted successfully!
+      </div>
+    <% } %>
+
+
+    <% if (!items || items.length === 0) { %>
+      <p class="muted">No posts yet.</p>
+    <% } else { %>
+
+      <div class="grid">
+        <% items.forEach(item => { %>
+
+          <div class="itemCard">
+
+            <div class="thumb">
+              <% if (item.image) { %>
+                <img src="/uploads/<%= item.image %>" alt="Item image">
+              <% } else { %>
+                <div class="noimg">No Image</div>
+              <% } %>
+            </div>
+
+            <div class="itemInfo">
+              <div class="rowTop">
+                <div class="itemTitle"><%= item.title %></div>
+
+                <span class="badge <%= item.type === 'lost' ? 'lost' : 'found' %>">
+                  <%= item.type.toUpperCase() %>
+                </span>
+              </div>
+
+              <div class="metaLine">
+                <b>Category:</b> <%= item.category %> •
+                <b>Location:</b> <%= item.location %> •
+                <b>Date:</b> <%= item.date %>
+              </div>
+
+              <div class="metaLine">
+                <b>Contact:</b> <%= item.contact %>
+              </div>
+
+              <div class="desc"><%= item.description %></div>
+
+              <a class="btn detailsBtn" href="/item/<%= item.id %>">
+                View Details
+              </a>
+            </div>
+
+          </div>
+
+        <% }) %>
+      </div>
+
+    <% } %>
+
+  </div>
+</div>
+</body>
+</html>

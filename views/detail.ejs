@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title><%= item.title %></title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+      <div class="brand">
+        <div class="logo"></div>
+        <h1>Lost & Found</h1>
+      </div>
+
+      <form class="searchbar" action="/search" method="GET">
+        <input name="q" placeholder="Search items (wallet, phone, library...)">
+        <button class="btn" type="submit">Search</button>
+      </form>
+    </div>
+
+    <!-- CARD -->
+    <div class="card">
+
+      <!-- NAVIGATION -->
+      <div class="nav">
+        <a href="/">Home</a>
+        <a href="/post">Post an Item</a>
+        <a href="/lost">Lost</a>
+        <a href="/found">Found</a>
+      </div>
+
+      <!-- DETAIL CONTENT -->
+      <div class="detailWrap">
+
+        <!-- IMAGE SECTION -->
+        <div class="detailImage">
+          <% if (item.image) { %>
+            <img src="/uploads/<%= item.image %>" alt="Item image">
+          <% } else { %>
+            <div class="noimg big">No Image</div>
+          <% } %>
+        </div>
+
+        <!-- INFO SECTION -->
+        <div class="detailInfo">
+          <h2><%= item.title %></h2>
+
+          <div class="badges">
+            <span class="badge <%= item.type === 'lost' ? 'lost' : 'found' %>">
+              <%= item.type.toUpperCase() %>
+            </span>
+            <span class="badge soft"><%= item.category %></span>
+          </div>
+
+          <p class="muted">
+            <b>Location:</b> <%= item.location %> •
+            <b>Date:</b> <%= item.date %>
+          </p>
+
+          <h3>Description</h3>
+          <p><%= item.description %></p>
+
+          <h3>Contact</h3>
+          <p><%= item.contact %></p>
+
+          <form method="POST"
+                action="/item/<%= item.id %>/delete"
+                onsubmit="return confirm('Delete this post?');">
+            <button class="btn danger" type="submit">
+              Delete Post
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>

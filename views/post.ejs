@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Post Item</title>
+  <link rel="stylesheet" href="/styles.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+</head>
+
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="brand">
+      <div class="logo"></div>
+      <h1>Back 2 You</h1>
+    </div>
+
+    <form class="searchbar" action="/search" method="GET">
+      <input name="q" placeholder="Search items (wallet, phone, library...)" />
+      <button class="btn" type="submit">Search</button>
+    </form>
+  </div>
+
+
+  <div class="card">
+
+    <div class="nav">
+      <a href="/">Home</a>
+      <a class="active" href="/post">Post an Item</a>
+      <a href="/lost">Lost</a>
+      <a href="/found">Found</a>
+    </div>
+
+    <h2 class="pageTitle">Post an Item</h2>
+
+    <% if (error) { %>
+      <div class="alert"><%= error %></div>
+    <% } %>
+
+
+    <!-- FORM -->
+    <form class="formGrid" method="POST" action="/post" enctype="multipart/form-data">
+
+      <div class="field">
+        <label>Type</label>
+        <select name="type" required>
+          <option value="">Select...</option>
+          <option value="lost">Lost</option>
+          <option value="found">Found</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Title</label>
+        <input name="title" placeholder="Black wallet, iPhone, keys..." required />
+      </div>
+
+      <div class="field full">
+        <label>Description</label>
+        <textarea name="description" placeholder="Add details..." required></textarea>
+      </div>
+
+      <div class="field">
+        <label>Category</label>
+        <input name="category" placeholder="Wallet / Phone / Keys" required />
+      </div>
+
+      <div class="field">
+        <label>Location</label>
+        <input name="location" placeholder="Cafeteria / Library" required />
+      </div>
+
+      <div class="field">
+        <label>Date</label>
+        <input type="date" name="date" required />
+      </div>
+
+      <div class="field">
+        <label>Contact</label>
+        <input name="contact" placeholder="Email or phone" required />
+      </div>
+
+      <!-- IMAGE UPLOAD + PREVIEW -->
+      <div class="field full">
+        <label>Upload Image</label>
+
+        <input type="file" name="image" id="imageInput" accept="image/*" />
+
+        <!-- Preview -->
+        <img id="preview"
+             style="margin-top:10px; max-width:200px; display:none; border-radius:10px;" />
+
+        <div class="helper">Optional (jpg/png). Recommended for faster matching.</div>
+      </div>
+
+      <div class="actions full">
+        <button class="btn" type="submit">Submit</button>
+        <a class="btn ghost" href="/">Back Home</a>
+      </div>
+
+    </form>
+
+  </div>
+</div>
+
+
+<!-- SCRIPT (FIXED) -->
+<script>
+  const input = document.getElementById("imageInput");
+  const preview = document.getElementById("preview");
+
+  input.addEventListener("change", function () {
+    const file = this.files[0];
+
+    if (file) {
+      preview.style.display = "block";
+      preview.src = URL.createObjectURL(file);
+    }
+  });
+</script>
+
+</body>
+</html>

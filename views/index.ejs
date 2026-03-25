@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Back 2 You</title>
+  <link rel="stylesheet" href="/styles.css">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+
+    <div class="brand">
+      <img src="/college-logo.png" class="collegeLogo" alt="College Logo">
+
+      <div>
+        <h1>Back 2 You</h1>
+        <div class="collegeName">Humber College</div>
+        <p class="tagline">Helping lost items find their way home.</p>
+      </div>
+    </div>
+
+    <!-- SEARCH BAR -->
+    <form class="searchbar" action="/search" method="GET">
+      <input name="q" placeholder="Search items (wallet, phone, library...)">
+      <button class="btn" type="submit">
+        <i class="fa-solid fa-magnifying-glass"></i> Search
+      </button>
+    </form>
+
+  </div>
+
+
+  <!-- MAIN CARD -->
+  <div class="card">
+
+    <!-- NAVIGATION -->
+    <div class="nav">
+      <a href="/"><i class="fa-solid fa-house"></i> Home</a>
+      <a href="/post"><i class="fa-solid fa-plus"></i> Post an Item</a>
+      <a href="/lost"><i class="fa-solid fa-circle-exclamation"></i> Lost</a>
+      <a href="/found"><i class="fa-solid fa-check"></i> Found</a>
+    </div>
+
+
+    <!-- TOP GRID -->
+    <div class="grid">
+
+      <!-- POST ITEM -->
+      <div class="tile">
+        <h3><i class="fa-solid fa-upload"></i> Post an Item</h3>
+        <p>Add a lost or found item with details + photo.</p>
+
+        <div style="margin-top:10px;">
+          <a class="btn" href="/post">
+            <i class="fa-solid fa-plus"></i> Post Now
+          </a>
+        </div>
+      </div>
+
+      <!-- BROWSE -->
+      <div class="tile">
+        <h3><i class="fa-solid fa-box-open"></i> Browse Posts</h3>
+        <p>Check the latest items posted by others.</p>
+
+        <div style="margin-top:10px; display:flex; gap:10px;">
+          <a class="btn secondary" href="/lost">
+            <i class="fa-solid fa-circle-exclamation"></i> Lost Items
+          </a>
+
+          <a class="btn secondary" href="/found">
+            <i class="fa-solid fa-check"></i> Found Items
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+
+    <!-- =========================
+         LATEST LOST ITEMS
+    ========================= -->
+    <h2 style="margin-top:30px;">Latest Lost Items</h2>
+
+    <div class="grid">
+      <% if (lostItems && lostItems.length > 0) { %>
+        <% lostItems.forEach(item => { %>
+
+          <div class="itemCard">
+
+            <div class="thumb">
+              <% if (item.image) { %>
+                <img src="/uploads/<%= item.image %>">
+              <% } else { %>
+                <div class="noimg">No Image</div>
+              <% } %>
+            </div>
+
+            <div class="itemInfo">
+              <div class="rowTop">
+                <div class="itemTitle"><%= item.title %></div>
+                <span class="badge lost">LOST</span>
+              </div>
+
+              <div class="metaLine">
+                📍 <%= item.location %> • 📅 <%= item.date %>
+              </div>
+
+              <a class="btn detailsBtn" href="/item/<%= item.id %>">View</a>
+            </div>
+
+          </div>
+
+        <% }) %>
+      <% } else { %>
+        <p class="muted">No lost items yet.</p>
+      <% } %>
+    </div>
+
+
+    <!-- =========================
+         LATEST FOUND ITEMS
+    ========================= -->
+    <h2 style="margin-top:30px;">Latest Found Items</h2>
+
+    <div class="grid">
+      <% if (foundItems && foundItems.length > 0) { %>
+        <% foundItems.forEach(item => { %>
+
+          <div class="itemCard">
+
+            <div class="thumb">
+              <% if (item.image) { %>
+                <img src="/uploads/<%= item.image %>">
+              <% } else { %>
+                <div class="noimg">No Image</div>
+              <% } %>
+            </div>
+
+            <div class="itemInfo">
+              <div class="rowTop">
+                <div class="itemTitle"><%= item.title %></div>
+                <span class="badge found">FOUND</span>
+              </div>
+
+              <div class="metaLine">
+                📍 <%= item.location %> • 📅 <%= item.date %>
+              </div>
+
+              <a class="btn detailsBtn" href="/item/<%= item.id %>">View</a>
+            </div>
+
+          </div>
+
+        <% }) %>
+      <% } else { %>
+        <p class="muted">No found items yet.</p>
+      <% } %>
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p>© 2026 Back 2 You | Humber College</p>
+</footer>
+
+</body>
+</html>
