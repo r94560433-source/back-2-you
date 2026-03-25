@@ -1,9 +1,27 @@
 const path = require("path");
+const fs = require("fs");
 const sqlite3 = require("sqlite3").verbose();
 
-const dbPath = path.join(__dirname, "data", "lostfound.db");
-const db = new sqlite3.Database(dbPath);
+// ✅ Ensure data folder exists
+const dataDir = path.join(__dirname, "data");
 
+if (!fs.existsSync(dataDir)) {
+  fs.mkdirSync(dataDir, { recursive: true });
+}
+
+// ✅ Database path
+const dbPath = path.join(dataDir, "lostfound.db");
+
+// ✅ Connect database
+const db = new sqlite3.Database(dbPath, (err) => {
+  if (err) {
+    console.error("Database error:", err.message);
+  } else {
+    console.log("✅ Connected to SQLite database");
+  }
+});
+
+// ✅ Create table
 db.serialize(() => {
   db.run(`
     CREATE TABLE IF NOT EXISTS items (
@@ -20,11 +38,6 @@ db.serialize(() => {
     )
   `);
 });
-// Add image column if it doesn't exist (safe to run even if column already exists)
-db.run("ALTER TABLE items ADD COLUMN image TEXT", (err) => {
-  // ignore error if column already exists
-});
-db.run("ALTER TABLE items ADD COLUMN image TEXT", () => {});
-
 
 module.exports = db;
+    
